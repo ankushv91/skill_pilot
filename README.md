@@ -1,22 +1,17 @@
-# Minimal FastAPI app
+# Minimal FastAPI Service
 
-A small FastAPI application with a single `GET /hello` endpoint.
+A small Python 3.11 FastAPI service that returns a greeting from `GET /hello`.
 
 ## Run with Docker
 
-Build the image:
+Build and start the container:
 
 ```powershell
 docker build -t minimal-fastapi .
-```
-
-Start the container:
-
-```powershell
 docker run --rm -p 8000:8000 minimal-fastapi
 ```
 
-In another terminal, test the endpoint:
+Test the endpoint in another terminal:
 
 ```powershell
 curl.exe http://localhost:8000/hello
@@ -28,13 +23,15 @@ Expected response:
 {"message":"Hello, World!"}
 ```
 
+Interactive API documentation: [http://localhost:8000/docs](http://localhost:8000/docs).
+
 ## Run locally
 
-Install the dependencies and start the development server:
+Install the pinned dependencies and start the development server:
 
 ```powershell
-python -m pip install fastapi uvicorn
+python -m pip install -r requirements.txt
 python -m uvicorn main:app --reload
 ```
 
-The app is then available at `http://localhost:8000/hello`. Interactive API docs are at `http://localhost:8000/docs`.
+The app and API docs are available at `http://localhost:8000/hello` and `http://localhost:8000/docs`.
